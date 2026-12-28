@@ -1,0 +1,56 @@
+{
+  "seed": 20261228,
+  "ticks": 8460,
+  "rounds": [
+    {
+      "round": 1,
+      "scores": [
+        3,
+        0
+      ],
+      "correct": [
+        1,
+        0
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "round": 2,
+      "scores": [
+        0,
+        0
+      ],
+      "correct": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "round": 3,
+      "scores": [
+        0,
+        0
+      ],
+      "correct": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    }
+  ],
+  "totals": [
+    3,
+    0
+  ],
+  "winner": 0
+}

@@ -1,0 +1,40 @@
+
+> starport-sort-off-benchmark@4.0.0 test
+> node --test tests/bot.test.cjs tests/conveyor.test.cjs tests/core.test.cjs tests/input.test.cjs tests/showcase.test.cjs
+
+✔ practice CPU competes using normal key masks and obeys actual scores (299.711858ms)
+✔ practice difficulty is reproducible and standard/hard are faster (150.166148ms)
+✔ navigation routes around shelves instead of directly clipping geometry (0.396541ms)
+✔ three stages: unloaded round1 static; round2 belt cargo moves without moving idle players (27.249762ms)
+✔ round3 reverses both belts exactly every six seconds and keeps cargo bounded (39.295244ms)
+✔ a belt never moves cargo while carried; dropped box resumes travel (6.3356ms)
+✔ conveyor collision ordering keeps loose freight separated and capped (53.461056ms)
+✔ competitive full three-stage match stays reproducible with real key masks (137.053024ms)
+✔ seed 20261228 starts with eight unique valid crates; same seed is identical (5.914003ms)
+✔ both keyboard masks update players independently; diagonal speed normalized (2.128264ms)
+✔ action edge picks up nearest crate, sustained button does not drop; release and re-press drops (3.554467ms)
+✔ actual normal-play route: collect a crate, carry it to matching dock, receive exactly 3 (5.117155ms)
+✔ wrong dock removes crate and deducts 2 (negative scores permitted) (5.007991ms)
+✔ temporary swap changes destination; double grants +6; both expire after 9 seconds (180.209997ms)
+✔ two independent players can score in the same round; totals reset per round but persist across round changes (3.588611ms)
+✔ three independent 45-second rounds and 3-second transitions; zero-score tie; terminal state immutable (64.530875ms)
+✔ same input replay reproduces exact state including scoring and RNG; new match fully resets (59.890647ms)
+✔ replay schema rejects malicious or oversized data (1.052435ms)
+✔ players cannot walk beyond arena or into solid shelving; spawned crate limit stays bounded (0.718341ms)
+✔ same-tick competition assigns one crate to one player, no duplication (0.544878ms)
+✔ carrying reduces actual movement per tick and drop outside port retains crate (0.243314ms)
+✔ wrong delivery under double rule remains minus two (103.570261ms)
+✔ supply replenishes as time elapses without exceeding ten crates (0.413993ms)
+✔ v3 instantaneous release, normalized diagonal and immediate reverse (0.184274ms)
+✔ v3 input accepts old-format rejection explicitly instead of replaying with different speed (0.205254ms)
+✔ touch deadzone, all cardinal/diagonal directions and finite inputs (1.871946ms)
+✔ touch and keyboard coexist; opposing directions cancel; action retains independent edge (0.363138ms)
+✔ built-in showcase is the exact exported replay and runs real three-stage simulation (112.954074ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 688.321233

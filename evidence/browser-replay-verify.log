@@ -1,0 +1,58 @@
+{
+  "format": "starport-replay-v3",
+  "ticks": 8460,
+  "phase": "finished",
+  "rounds": [
+    {
+      "round": 1,
+      "scores": [
+        39,
+        42
+      ],
+      "correct": [
+        13,
+        14
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "round": 2,
+      "scores": [
+        33,
+        33
+      ],
+      "correct": [
+        11,
+        11
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "round": 3,
+      "scores": [
+        30,
+        30
+      ],
+      "correct": [
+        10,
+        10
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    }
+  ],
+  "totals": [
+    102,
+    105
+  ],
+  "winner": 1,
+  "exactInputMatch": true
+}
