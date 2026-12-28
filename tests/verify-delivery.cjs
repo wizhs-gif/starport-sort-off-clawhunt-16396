@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..'),read=n=>fs.readFileSync(path.join(root,n)),G=require('../reference/core.js');
+const required=['README.md','package.json','docs/REQUIREMENTS.md','docs/RUBRIC.md','docs/AGENT_PLAYTEST.md','docs/PROVENANCE.md','docs/BUYER_ACCEPTANCE.md','docs/DEVELOPMENT_TRACE.md','starter/index.html','starter/core.js','reference/index.html','reference/play.html','reference/core.js','reference/bot.js','reference/game.js','reference/input.js','reference/demo.js','tests/preset-match.json','tests/showcase-match.json','evidence/browser-recorded-replay.json','evidence/browser-test.md'];
+for(const n of required)assert.ok(fs.statSync(path.join(root,n)).isFile(),n);
+const list=read('SHA256SUMS.txt').toString().trim().split(/\r?\n/);for(const item of list){const match=item.match(/^([a-f0-9]{64})  (\.\/|)(.+)$/);assert.ok(match,item);const [,hash,,name]=match;assert.ok(!name.includes('..')&&!path.isAbsolute(name));assert.equal(crypto.createHash('sha256').update(read(name)).digest('hex'),hash,name)}
+console.log('PASS package hashes: '+list.length+' files');
+const assets=fs.readdirSync(path.join(root,'reference/assets')).filter(x=>x.endsWith('.webp'));assert.equal(assets.length,10);for(const a of assets)assert.deepEqual(read('reference/assets/'+a),read('starter/assets/'+a));
+const page=read('reference/play.html').toString();assert.equal((page.match(/data:image\/webp;base64,/g)||[]).length,10);assert.ok(!/<script\s+src=/.test(page));assert.ok(!/<link\s+rel="stylesheet"/.test(page));assert.ok(read('starter/core.js').toString().includes('TODO: implement deterministic gameplay'));console.log('PASS offline standalone and independent starter with 10 art assets');
+const files=fs.readdirSync(__dirname).filter(x=>x.endsWith('.test.cjs')).map(x=>path.join('tests',x));
+const proc=cp.spawnSync(process.execPath,['--test',...files],{cwd:root,stdio:'inherit'});assert.equal(proc.status,0,'automated test failure');
+const preset=G.replay(JSON.parse(read('tests/preset-match.json')));assert.deepEqual(G.totals(preset),[3,0]);assert.equal(preset.tick,8460);
+const live=JSON.parse(read('evidence/browser-recorded-replay.json')),demo=JSON.parse(read('tests/showcase-match.json'));assert.deepEqual(live,demo);const final=G.replay(live);assert.deepEqual(G.totals(final),[102,105]);assert.equal(final.tick,8460);assert.equal(final.phase,'finished');console.log('PASS browser-exported input replay: 8460 ticks, 102:105, exact input match');
+console.log('PASS all local deliverable checks. Public GitHub availability and rights require separate owner-approved publication.');

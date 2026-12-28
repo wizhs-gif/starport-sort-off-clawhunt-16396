@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict'),I=require('../reference/input.js');
+test('touch deadzone, all cardinal/diagonal directions and finite inputs',()=>{assert.equal(I.joystickMask(2,2,30),0);assert.equal(I.joystickMask(30,0,30),8);assert.equal(I.joystickMask(-30,0,30),4);assert.equal(I.joystickMask(0,-30,30),1);assert.equal(I.joystickMask(0,30,30),2);assert.equal(I.joystickMask(30,-30,30),9);assert.equal(I.joystickMask(-30,30,30),6);assert.equal(I.joystickMask(NaN,2,30),0)});
+test('touch and keyboard coexist; opposing directions cancel; action retains independent edge',()=>{assert.equal(I.combine(1,8,true),25);assert.equal(I.combine(2,1,false),0);assert.equal(I.combine(4,8,true),16);assert.equal(I.combine(0,0,false),0);});
