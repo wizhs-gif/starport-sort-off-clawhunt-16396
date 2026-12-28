@@ -1,0 +1,16 @@
+{
+  "name": "starport-sort-off-benchmark",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Original offline Canvas 2D party-game development benchmark",
+  "scripts": {
+    "test": "node --test tests/bot.test.cjs tests/conveyor.test.cjs tests/core.test.cjs tests/input.test.cjs tests/showcase.test.cjs",
+    "replay": "node tests/check-replay.cjs",
+    "build": "node tests/build-standalone.cjs",
+    "showcase": "node tests/make-showcase.cjs",
+    "verify": "node tests/verify-delivery.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
